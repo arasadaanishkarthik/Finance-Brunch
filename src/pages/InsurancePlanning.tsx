@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 // Modular insurance sections
 import { InsuranceHero } from '@/components/insurance/InsuranceHero';
+import { InsuranceQuoteForm } from '@/components/insurance/InsuranceQuoteForm';
 import { InsuranceProducts } from '@/components/insurance/InsuranceProducts';
 import { InsuranceProcess } from '@/components/insurance/InsuranceProcess';
 import { InsuranceExpertGuidance } from '@/components/insurance/InsuranceExpertGuidance';
@@ -81,6 +82,9 @@ const InsurancePlanning: React.FC = () => {
             onScrollToProducts={scrollToProducts}
             onWhatsApp={handleWhatsApp}
           />
+
+          {/* Quote enquiry forms (Health & Term) */}
+          <InsuranceQuoteForm activeTab={activeTab} onTabChange={setActiveTab} />
 
           {/* Section B — Insurance Products Deep-Dive (Health & Term) */}
           <InsuranceProducts

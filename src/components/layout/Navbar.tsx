@@ -9,6 +9,9 @@ import { ContactPopup } from '@/components/contact/ContactPopup';
 import { EASING, DURATIONS } from '@/lib/animations';
 import { scrollToSection, scrollToTop } from '@/lib/scrollUtils';
 
+// Opens the insurance enquiry forms; the hash scrolls straight to them.
+const QUOTE_PATH = '/health-insurance#insurance-quote';
+
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/#services' },
@@ -367,6 +370,13 @@ export default function Navbar() {
 
           {/* Pull Cord Anchor and CTA Button */}
           <div className="hidden md:flex items-center space-x-3">
+            <Button
+              asChild
+              variant="outline"
+              className="hidden lg:inline-flex border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 dark:border-cyan-500 dark:text-cyan-400 dark:hover:bg-darkblue-800 font-medium bg-transparent"
+            >
+              <Link to={QUOTE_PATH} onClick={() => scrollToSection('insurance-quote')}>Insurance Quote</Link>
+            </Button>
             <Button 
               className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-darkblue-950"
               onClick={() => navigate('/contact')}
@@ -486,7 +496,18 @@ export default function Navbar() {
               )}
             </div>
           ))}
-          <div className="pt-3">
+          <div className="pt-3 space-y-2">
+            <Button asChild variant="outline" className="w-full border-blue-600 text-blue-600 dark:border-cyan-500 dark:text-cyan-400 font-medium">
+              <Link
+                to={QUOTE_PATH}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  scrollToSection('insurance-quote');
+                }}
+              >
+                Insurance Quote
+              </Link>
+            </Button>
             <Button
               className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium shadow-sm transition-all duration-200 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500"
               onClick={() => {

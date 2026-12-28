@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Calculator } from 'lucide-react';
+import { Calculator, ShieldCheck } from 'lucide-react';
 import { EASING, DURATIONS } from '@/lib/animations';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import HeroFloatingGraph from './HeroFloatingGraph';
@@ -59,7 +59,7 @@ const Hero = () => {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: DURATIONS.normal, delay: 0.22, ease: EASING.decelerate }}
-              className="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4"
+              className="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap justify-center lg:justify-start gap-3 sm:gap-4"
             >
               <Button 
                 onClick={handleConsultantClick}
@@ -78,6 +78,17 @@ const Hero = () => {
                   Try Our Calculators
                 </Button>
               </Link>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="w-full sm:w-auto border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 dark:border-cyan-500 dark:text-cyan-400 dark:hover:bg-darkblue-800 bg-white/70 dark:bg-transparent"
+              >
+                <Link to="/health-insurance#insurance-quote">
+                  <ShieldCheck className="mr-2 h-4 w-4" />
+                  Get Insurance Quote
+                </Link>
+              </Button>
             </motion.div>
             
             {/* Key stats with sequenced appearance and responsive 3-column mobile layout */}
