@@ -6,7 +6,8 @@
     <script type="text/javascript">
       // Single Page Apps for GitHub Pages
       // https://github.com/rafgraph/spa-github-pages
-      var pathSegmentsToKeep = 0;
+      // On <user>.github.io the first path segment is the repository name and must be kept.
+      var pathSegmentsToKeep = /\.github\.io$/.test(window.location.hostname) ? 1 : 0;
 
       var l = window.location;
       l.replace(

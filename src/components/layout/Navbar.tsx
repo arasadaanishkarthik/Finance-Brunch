@@ -138,7 +138,7 @@ export default function Navbar() {
 
     if (location.pathname === '/') {
       if (location.hash) {
-        window.history.pushState(null, '', '/');
+        window.history.pushState(null, '', import.meta.env.BASE_URL);
       }
       scrollToTop(true);
     } else {
